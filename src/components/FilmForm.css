@@ -1,0 +1,47 @@
+.film-form {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 20px;
+  border-radius: 10px;
+  background-color: #1f1f2b;
+  text-align: left;
+}
+
+.film-form h2 {
+  text-align: center;
+  color: #f5c518;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #555555;
+}
+
+.error-msg {
+  margin: 5px 0 0;
+  color: #ff6b6b;
+  font-size: 14px;
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  background-color: #e50914;
+  color: #ffffff;
+  font-weight: bold;
+  cursor: pointer;
+}

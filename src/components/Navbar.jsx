@@ -6,6 +6,7 @@ export const Navbar = () => {
     <nav>
       <Link to="/">Accueil</Link>
       <Link to="/films">Films</Link>
+      <Link to="/films/ajouter">Ajouter un film</Link>
     </nav>
   );
 };

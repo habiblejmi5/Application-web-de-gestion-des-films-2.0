@@ -11,3 +11,14 @@
   display: block;
   margin-bottom: 15px;
 }
+
+.btn-modifier {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 8px 16px;
+  border-radius: 5px;
+  background-color: #f5c518;
+  color: #14141c;
+  text-decoration: none;
+  font-weight: bold;
+}

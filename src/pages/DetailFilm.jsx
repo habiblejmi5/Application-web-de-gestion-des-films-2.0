@@ -32,6 +32,9 @@ function DetailFilm() {
       <p>Année de sortie : {film.annee}</p>
       <p>Durée : {film.duree} minutes</p>
       <p>Note : {film.note} / 10</p>
+      <Link className="btn-modifier" to={`/films/modifier/${film.id}`}>
+        Modifier
+      </Link>
     </section>
   );
 }

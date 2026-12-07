@@ -2,6 +2,7 @@ import { useContext, useState } from "react";
 import "./Films.css";
 import FilmCard from "../components/FilmCard";
 import { FilmContext } from "../context/FilmContext";
+import { genres } from "../data/genres";
 
 function Films() {
   const { films } = useContext(FilmContext);
@@ -27,16 +28,11 @@ function Films() {
         />
         <select value={genre} onChange={(e) => setGenre(e.target.value)}>
           <option value="">Tous les genres</option>
-          <option value="Action">Action</option>
-          <option value="Animation">Animation</option>
-          <option value="Comédie">Comédie</option>
-          <option value="Comédie musicale">Comédie musicale</option>
-          <option value="Drame">Drame</option>
-          <option value="Fantastique">Fantastique</option>
-          <option value="Horreur">Horreur</option>
-          <option value="Policier">Policier</option>
-          <option value="Science-fiction">Science-fiction</option>
-          <option value="Thriller">Thriller</option>
+          {genres.map((nomGenre) => (
+            <option key={nomGenre} value={nomGenre}>
+              {nomGenre}
+            </option>
+          ))}
         </select>
       </div>
 
