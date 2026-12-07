@@ -1,11 +1,14 @@
 import { useContext } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import "./DetailFilm.css";
+import BoutonFavori from "../components/BoutonFavori";
 import { FilmContext } from "../context/FilmContext";
+import { FavorisContext } from "../context/FavorisContext";
 
 function DetailFilm() {
   const { id } = useParams();
   const { films, loading, error, supprimerFilm } = useContext(FilmContext);
+  const { favoris, basculerFavori } = useContext(FavorisContext);
   const navigate = useNavigate();
 
   const film = films.find((film) => film.id === Number(id));
@@ -17,6 +20,9 @@ function DetailFilm() {
 
     try {
       await supprimerFilm(film.id);
+      if (favoris.includes(film.id)) {
+        basculerFavori(film.id);
+      }
       navigate("/films");
     } catch (err) {
       console.error(err.message);
@@ -54,6 +60,7 @@ function DetailFilm() {
       <p>Année de sortie : {film.annee}</p>
       <p>Durée : {film.duree} minutes</p>
       <p>Note : {film.note} / 10</p>
+      <BoutonFavori id={film.id} />
       <Link className="btn-modifier" to={`/films/modifier/${film.id}`}>
         Modifier
       </Link>

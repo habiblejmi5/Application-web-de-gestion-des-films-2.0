@@ -25,6 +25,7 @@ Application web de gestion des films - Mini-projet React.js - GLSI 2 (2026-2027)
 - Consulter les détails d'un film
 - Ajouter, modifier et supprimer un film
 - Validation des formulaires d'ajout et de modification
+- Bonus : films favoris (conservés dans le localStorage)
 
 ## Pages
 
@@ -35,6 +36,7 @@ Application web de gestion des films - Mini-projet React.js - GLSI 2 (2026-2027)
 | Détails d'un film | `/films/:id`          |
 | Ajouter un film   | `/films/ajouter`      |
 | Modifier un film  | `/films/modifier/:id` |
+| Mes favoris       | `/favoris`            |
 | Page 404          | `*`                   |
 
 ## Lancement
@@ -68,9 +70,9 @@ L'application est accessible à l'adresse : http://localhost:5173
 ```
 src/
   assets/       logo
-  components/   Header, Navbar, Footer, FilmCard, FilmForm
-  context/      FilmContext, FilmProvider
+  components/   Header, Navbar, Footer, FilmCard, FilmForm, BoutonFavori
+  context/      FilmContext, FilmProvider, FavorisContext, FavorisProvider
   data/         liste des genres
-  pages/        Home, Films, DetailFilm, AjouterFilm, ModifierFilm, NotFound
+  pages/        Home, Films, DetailFilm, AjouterFilm, ModifierFilm, Favoris, NotFound
   services/     filmService (appels à l'API REST)
 ```
