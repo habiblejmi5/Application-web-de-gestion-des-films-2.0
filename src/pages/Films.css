@@ -1,0 +1,24 @@
+.filtres {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.filtres input,
+.filtres select {
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #555555;
+}
+
+.filtres input {
+  width: 260px;
+}
+
+.liste-films {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}

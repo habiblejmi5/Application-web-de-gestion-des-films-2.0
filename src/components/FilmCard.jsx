@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "./FilmCard.css";
 
 function FilmCard({ film }) {
@@ -8,7 +9,9 @@ function FilmCard({ film }) {
       <p>Genre : {film.genre}</p>
       <p>Année : {film.annee}</p>
       <p>Note : {film.note} / 10</p>
-      <button>Voir les détails</button>
+      <Link className="btn-details" to={`/films/${film.id}`}>
+        Voir les détails
+      </Link>
     </div>
   );
 }

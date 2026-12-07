@@ -1,0 +1,13 @@
+.detail-film img {
+  width: 260px;
+  border-radius: 8px;
+}
+
+.detail-film h2 {
+  color: #f5c518;
+}
+
+.retour-link {
+  display: block;
+  margin-bottom: 15px;
+}

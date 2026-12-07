@@ -1,0 +1,19 @@
+.home img {
+  width: 140px;
+  height: 140px;
+}
+
+.home h1 {
+  color: #f5c518;
+}
+
+.btn-decouvrir {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 12px 20px;
+  border-radius: 5px;
+  background-color: #e50914;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+}
