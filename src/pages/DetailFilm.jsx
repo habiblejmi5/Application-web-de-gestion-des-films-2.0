@@ -1,13 +1,35 @@
 import { useContext } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import "./DetailFilm.css";
 import { FilmContext } from "../context/FilmContext";
 
 function DetailFilm() {
   const { id } = useParams();
-  const { films } = useContext(FilmContext);
+  const { films, loading, error, supprimerFilm } = useContext(FilmContext);
+  const navigate = useNavigate();
 
   const film = films.find((film) => film.id === Number(id));
+
+  async function handleSupprimer() {
+    if (!window.confirm("Voulez-vous vraiment supprimer ce film ?")) {
+      return;
+    }
+
+    try {
+      await supprimerFilm(film.id);
+      navigate("/films");
+    } catch (err) {
+      console.error(err.message);
+    }
+  }
+
+  if (loading) {
+    return <p>Chargement des films...</p>;
+  }
+
+  if (error) {
+    return <p>Erreur : {error}</p>;
+  }
 
   if (!film) {
     return (
@@ -35,6 +57,9 @@ function DetailFilm() {
       <Link className="btn-modifier" to={`/films/modifier/${film.id}`}>
         Modifier
       </Link>
+      <button className="btn-supprimer" onClick={handleSupprimer}>
+        Supprimer
+      </button>
     </section>
   );
 }

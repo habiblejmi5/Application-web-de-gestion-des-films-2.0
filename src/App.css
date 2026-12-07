@@ -4,7 +4,8 @@
   flex-direction: column;
 }
 
-section {
+section,
+.app > p {
   flex: 1;
   padding: 30px;
   text-align: center;

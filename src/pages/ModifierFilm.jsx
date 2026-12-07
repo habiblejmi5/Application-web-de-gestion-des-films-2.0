@@ -5,14 +5,26 @@ import { FilmContext } from "../context/FilmContext";
 
 function ModifierFilm() {
   const { id } = useParams();
-  const { films, modifierFilm } = useContext(FilmContext);
+  const { films, loading, error, modifierFilm } = useContext(FilmContext);
   const navigate = useNavigate();
 
   const film = films.find((film) => film.id === Number(id));
 
-  function handleModifier(filmModifie) {
-    modifierFilm(film.id, filmModifie);
-    navigate(`/films/${film.id}`);
+  async function handleModifier(filmModifie) {
+    try {
+      await modifierFilm(film.id, filmModifie);
+      navigate(`/films/${film.id}`);
+    } catch (err) {
+      console.error(err.message);
+    }
+  }
+
+  if (loading) {
+    return <p>Chargement des films...</p>;
+  }
+
+  if (error) {
+    return <p>Erreur : {error}</p>;
   }
 
   if (!film) {

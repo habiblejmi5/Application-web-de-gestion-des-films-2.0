@@ -7,10 +7,14 @@ function AjouterFilm() {
   const { ajouterFilm } = useContext(FilmContext);
   const navigate = useNavigate();
 
-  function handleAjouter(nouveauFilm) {
-    ajouterFilm(nouveauFilm);
-    alert("Le film a été ajouté avec succès !");
-    navigate("/films");
+  async function handleAjouter(nouveauFilm) {
+    try {
+      await ajouterFilm(nouveauFilm);
+      alert("Le film a été ajouté avec succès !");
+      navigate("/films");
+    } catch (err) {
+      console.error(err.message);
+    }
   }
 
   return (

@@ -5,7 +5,7 @@ import { FilmContext } from "../context/FilmContext";
 import { genres } from "../data/genres";
 
 function Films() {
-  const { films } = useContext(FilmContext);
+  const { films, loading, error } = useContext(FilmContext);
   const [recherche, setRecherche] = useState("");
   const [genre, setGenre] = useState("");
 
@@ -14,6 +14,14 @@ function Films() {
       film.titre.toLowerCase().includes(recherche.toLowerCase()) &&
       (genre === "" || film.genre === genre),
   );
+
+  if (loading) {
+    return <p>Chargement des films...</p>;
+  }
+
+  if (error) {
+    return <p>Erreur : {error}</p>;
+  }
 
   return (
     <section className="films">
