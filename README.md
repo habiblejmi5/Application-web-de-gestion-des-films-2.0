@@ -5,7 +5,7 @@ Application web de gestion des films - Mini-projet React.js - GLSI 2 (2026-2027)
 ## Membres du groupe
 
 - Habib Lejmi
-- Salem Kaisget
+- Salem Kais
 
 ## Technologies utilisées
 
