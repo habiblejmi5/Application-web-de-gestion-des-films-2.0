@@ -10,3 +10,11 @@ section,
   padding: 30px;
   text-align: center;
 }
+.message {
+  font-size: 18px;
+}
+
+.message-erreur {
+  font-size: 18px;
+  color: #ff6b6b;
+}

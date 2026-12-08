@@ -16,11 +16,11 @@ function Films() {
   );
 
   if (loading) {
-    return <p>Chargement des films...</p>;
+    return <p className="message">Chargement des films...</p>;
   }
 
   if (error) {
-    return <p>Erreur : {error}</p>;
+    return <p className="message-erreur">Erreur : {error}</p>;
   }
 
   return (
